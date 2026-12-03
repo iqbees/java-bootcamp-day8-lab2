@@ -67,7 +67,7 @@ public class Main {
 
         int[] arr = {1, 4, 17, 7, 25, 3, 100};
 
-        Arrays.sort(arr);
+        sort(arr);
 
         System.out.print("Enter the value of k (to get k largest elements): ");
         int k = in.nextInt();
@@ -151,7 +151,7 @@ public class Main {
 
                     break;
                 case 4:
-                    Arrays.sort(array);
+                    sort(arr);
                     break;
                 case 5:
                     keepRunning = false;
@@ -304,5 +304,18 @@ public class Main {
         }
 
         return result;
+    }
+
+    // bubble sort
+    public static void sort(int[] arr) {
+        for (int i = 0; i < arr.length; i++) {
+            for (int j = 0; j < arr.length - i - 1; j++) {
+                if (arr[j] > arr[j + 1]) {
+                    int temp = arr[j];
+                    arr[j] = arr[j + 1];
+                    arr[j + 1] = temp;
+                }
+            }
+        }
     }
 }
